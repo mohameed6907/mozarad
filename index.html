@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MozaRad AI</title>
+<meta name="claude:search" content="Bilingual Arabic and English landing page for MozaRad AI, a chest X-ray reading assistant in development by MozaicAI. A full-screen mosaic of hand-cut tiles forms a chest X-ray, and a draggable focus frame turns the tiles into a clear image. Visitors can try reading three drawn cases, see how the assistant works, which 14 findings it covers, where it goes next and the company behind it.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjQ4IiBoZWlnaHQ9IjEyNDgiIHZpZXdCb3g9IjAgMCAxMjQ4IDEyNDgiPjxyZWN0IHdpZHRoPSIxMjQ4IiBoZWlnaHQ9IjEyNDgiIHJ4PSIyMzAiIGZpbGw9IiMwODIxMkIiLz48ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9Ijc4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIHN0cm9rZT0iIzQ5RTFDRSIgZD0iTTExNyAzNzEgVjEzNiBIMzcxIE04NzggMTM2IEgxMTMxIFYzNzEgTTExNyA4NzggVjExMTEgSDM3MSBNODc4IDExMTEgSDExMzEgVjg3OCIvPjxwYXRoIHN0cm9rZT0iI0ZGRkZGRiIgZD0iTTI1MyA4NTggVjM5MCBMNDQ4IDY4MyBMNjQzIDM5MCIvPjxwYXRoIHN0cm9rZT0iIzQ5RTFDRSIgZD0iTTY0MyA4NTggVjM5MCBIODM4IEExMzcgMTM3IDAgMCAxIDgzOCA2NjMgSDY0MyBNODM4IDY2MyBMMTAxNCA4NTgiLz48L2c+PC9zdmc+">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;700&display=swap">
+<style>
+/* Colours come from the MozaRad visual identity; the last two from the MozaicAI palette. */
+:root {
+  color-scheme: light;
+  --petroleum: #08212B; --turquoise: #49E1CE; --silver: #B9CCCF; --viewer: #111518; --teal: #008779;
+  --moz-blue: #0EB5EF; --moz-pink: #FF00AC;
+  --gutter: clamp(18px, 5vw, 72px);
+}
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth }
+body { margin: 0; background: #fff; color: var(--petroleum); font: 17px/1.75 Inter, "IBM Plex Sans Arabic", sans-serif; overflow-x: clip }
+h1, h2, h3, p { margin: 0 }
+h2 { font-size: clamp(29px, 3.7vw, 48px); line-height: 1.3; font-weight: 700; text-wrap: balance }
+h3 { font-size: 21px; line-height: 1.5 }
+section { padding: clamp(64px, 9vw, 124px) var(--gutter) }
+.in { max-width: 1240px; margin-inline: auto }
+.note { font-size: 14px; line-height: 1.7; opacity: .78 }
+button, a { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--moz-pink); outline-offset: 3px }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *, *::before, *::after { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body>
+
+<!-- The wall: one mosaic across the whole first screen -->
+<style>
+.wall { position: relative; padding: 0; min-height: min(100svh, 900px); background: #04161d; color: #fff; display: flex; flex-direction: column; overflow: hidden }
+.wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab }
+.wall canvas:active { cursor: grabbing }
+.bar { position: relative; z-index: 1; display: flex; align-items: center; gap: 28px; padding: 18px var(--gutter) }
+.brand { display: flex; align-items: center; gap: 12px; font: 700 20px Inter, sans-serif; text-decoration: none; direction: ltr }
+.bar i { flex: 1 }
+.brand svg { width: 46px; height: 46px }
+.bar a:not(.brand) { text-decoration: none; padding: 9px 0; border-bottom: 2px solid transparent }
+.bar a:not(.brand):hover { border-color: var(--turquoise) }
+.bar button { background: none; border: 1.5px solid #6d8a92; border-radius: 4px; min-width: 52px; min-height: 44px; cursor: pointer }
+.bar button:hover { border-color: #fff }
+.open { position: relative; pointer-events: none; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 32px; padding: 0 var(--gutter); align-items: center }
+.say { pointer-events: none; padding-bottom: 48px }
+.say h1 { font-size: clamp(38px, 5.1vw, 70px); line-height: 1.38; font-weight: 700; text-wrap: balance }
+.say p { font-size: clamp(17px, 1.45vw, 20px); max-width: 31em; margin-top: 20px; color: #e3ecee }
+.say a { pointer-events: auto; display: inline-block; margin-top: 30px; background: var(--turquoise); color: var(--petroleum); font-weight: 700; text-decoration: none; padding: 13px 26px; border-radius: 4px }
+.say a:hover { background: #fff }
+.film { align-self: stretch; min-height: 460px }
+.under { position: relative; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding: 14px var(--gutter); background: var(--petroleum); font-size: 15px; color: #d3e0e3 }
+@media (max-width: 800px) {
+  .bar { gap: 14px } .bar a:not(.brand) { display: none }
+  .open { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 14px }
+  .say { padding-bottom: 0 } .film { min-height: 118vw }
+}
+</style>
+<section class="wall" id="top">
+  <canvas id="wall" tabindex="0" role="img" aria-label="أشعة صدر مرسومة ببلاط الفسيفساء. حرّك إطار التركيز بالأسهم." data-en-label="A chest X-ray drawn in mosaic tiles. Move the focus frame with the arrow keys."></canvas>
+  <header class="bar">
+    <a class="brand" href="#top"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1248" height="1248" viewBox="0 0 1248 1248"><rect width="1248" height="1248" rx="230" fill="#08212B"/><g fill="none" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"><path stroke="#49E1CE" d="M117 371 V136 H371 M878 136 H1131 V371 M117 878 V1111 H371 M878 1111 H1131 V878"/><path stroke="#FFFFFF" d="M253 858 V390 L448 683 L643 390"/><path stroke="#49E1CE" d="M643 858 V390 H838 A137 137 0 0 1 838 663 H643 M838 663 L1014 858"/></g></svg><span>MozaRad AI</span></a>
+    <i></i>
+    <a href="#why" data-en="Why">لماذا</a>
+    <a href="#read" data-en="Try it">جرّب بنفسك</a>
+    <a href="#how" data-en="How it works">كيف يعمل</a>
+    <a href="#next" data-en="The vision">الرؤية</a>
+    <a href="#mozaic" data-en="MozaicAI">من نحن</a>
+    <button id="lang" type="button" lang="en">EN</button>
+  </header>
+  <div class="open">
+    <div class="say">
+      <h1 data-en="A second opinion on the chest X‑ray">رأي ثانٍ في صورة الصدر</h1>
+      <p data-en="MozaRad AI is an assistant from MozaicAI. It looks at a chest X‑ray, marks what deserves attention, explains why, and leaves the decision to the physician.">MozaRad AI مساعد ذكي من MozaicAI. ينظر في صورة أشعة الصدر، ويحدّد ما يستحق الانتباه، ويشرح السبب، ويترك القرار للطبيب.</p>
+      <a href="#how" data-en="See how it works">شاهد كيف يعمل</a>
+    </div>
+    <div class="film" id="film"></div>
+  </div>
+  <div class="under">
+    <span data-en="Move the frame over the tiles to see the image behind them.">حرّك الإطار فوق البلاط لترى الصورة خلفه.</span>
+    <span data-en="In development, not yet clinically validated.">قيد التطوير، ولم يُتحقَّق منه سريريًا بعد.</span>
+  </div>
+</section>
+
+<!-- The need, from both sides -->
+<style>
+.two { background: var(--turquoise) }
+.two .in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.two .in > div { padding-inline: clamp(0px, 4vw, 64px) }
+.two .in > div:first-child { padding-inline-start: 0; border-inline-end: 2px solid var(--petroleum) }
+.two p { font-size: 19px; margin-top: 16px; max-width: 28em }
+@media (max-width: 800px) { .two .in { grid-template-columns: minmax(0, 1fr); gap: 40px } .two .in > div:first-child { border: 0; border-bottom: 2px solid; padding-bottom: 40px } .two .in > div { padding-inline: 0 } }
+</style>
+<section class="two" id="why">
+  <div class="in">
+    <div>
+      <h2 data-en="The X‑ray is ready. The radiologist may not be.">الصورة جاهزة، وطبيب الأشعة قد لا يكون متاحًا</h2>
+      <p data-en="MozaRad AI gives the physician an immediate second opinion: what it suspects, where, and how likely. The physician accepts it, rejects it or adds a note.">يعطي MozaRad AI الطبيب رأيًا ثانيًا مباشرًا: بماذا يشتبه، وأين، وبأي احتمال. والطبيب يقبله أو يرفضه أو يضيف ملاحظته.</p>
+    </div>
+    <div>
+      <h2 data-en="Reading X‑rays takes long practice">قراءة الأشعة مهارة تحتاج ممارسة طويلة</h2>
+      <p data-en="The same assistant trains medical students. They read the image alone, compare with its reading, then ask about whatever is unclear.">المساعد نفسه يدرّب طلاب الطب: يقرأ الطالب الصورة وحده، ثم يقارن قراءته بقراءة المساعد، ويسأله عمّا لم يفهمه.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Read it yourself first, then compare -->
+<style>
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 80px); align-items: center }
+.desk > div > p { margin-top: 16px; max-width: 34em }
+.light { background: var(--viewer); padding: clamp(10px, 2vw, 26px); border-radius: 6px }
+.light canvas { display: block; width: 100%; aspect-ratio: 1 / 1.02; touch-action: manipulation; cursor: crosshair }
+.cases { display: flex; gap: 8px; margin-top: 28px; flex-wrap: wrap }
+.cases button { min-height: 46px; padding: 0 20px; background: #fff; border: 1.5px solid var(--petroleum); border-radius: 4px; cursor: pointer }
+.cases button[aria-pressed=true] { background: var(--petroleum); color: #fff }
+#compare { margin-top: 20px; min-height: 50px; padding: 0 28px; background: var(--turquoise); border: 0; border-radius: 4px; font-weight: 700; cursor: pointer }
+#compare:disabled { background: #dfe8ea; color: #4d646c; cursor: default }
+#answer { min-height: 9.6em; margin-top: 22px; padding-top: 18px; border-top: 1.5px solid var(--silver) }
+#answer p { max-width: 34em }
+@media (max-width: 800px) { .desk { grid-template-columns: minmax(0, 1fr) } #answer { min-height: 0 } }
+</style>
+<section id="read">
+  <div class="in desk">
+    <div>
+      <h2 data-en="Can you spot what is different?">هل تلاحظ ما هو مختلف؟</h2>
+      <p data-en="Something in each of these images deserves attention. Tap where you think it is, then compare. A small sign can hide behind a rib, and that is where a second look helps.">في كل صورة من هذه الصور شيء يستحق الانتباه. اضغط على المكان الذي تشك فيه، ثم قارن. قد تختبئ علامة صغيرة خلف ضلع، وهنا تنفع النظرة الثانية.</p>
+      <div class="cases" id="cases"></div>
+      <button id="compare" type="button" disabled></button>
+      <div id="answer" aria-live="polite"></div>
+      <p class="note" data-en="These are drawings made with code, not patient images. The answers were written in advance and do not come from the model.">هذه رسوم مولّدة بالكود وليست صور مرضى. والإجابات مكتوبة مسبقًا، وليست من النموذج.</p>
+    </div>
+    <div class="light"><canvas id="plate" tabindex="0" role="img" aria-label="رسم توضيحي لأشعة صدر. استخدم الأسهم لوضع إطارك." data-en-label="Drawn chest X-ray. Use the arrow keys to place your frame."></canvas></div>
+  </div>
+</section>
+
+<!-- Image, findings, conversation -->
+<style>
+.path { display: grid; grid-template-columns: .8fr 1.1fr 1.1fr; gap: clamp(24px, 4vw, 60px); margin-top: 52px; align-items: start }
+.path p { margin: 6px 0 22px }
+.path canvas { width: 100%; aspect-ratio: 1; display: block; background: var(--viewer); border-radius: 6px }
+.guess { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-bottom: 15px }
+.guess i { grid-column: 1 / -1; height: 12px; background: #e3ebec; display: block }
+.guess i b { display: block; height: 100%; background: var(--teal) }
+.talk { display: grid; gap: 12px }
+.talk q { quotes: none; padding: 13px 18px; border-radius: 6px; max-width: 92% }
+.talk q:nth-child(odd) { background: var(--petroleum); color: #fff }
+.talk q:nth-child(even) { background: #e3ebec; justify-self: end }
+@media (max-width: 800px) { .path { grid-template-columns: minmax(0, 1fr); gap: 44px } .path canvas { max-width: 320px } }
+</style>
+<section id="how">
+  <div class="in">
+    <h2 data-en="From an image to a conversation">من صورة إلى محادثة</h2>
+    <div class="path">
+      <div>
+        <h3 data-en="The image goes in">تدخل الصورة</h3>
+        <p data-en="A chest X-ray, with no patient name.">صورة أشعة صدر، من دون اسم المريض.</p>
+        <canvas id="thumb" aria-hidden="true"></canvas>
+      </div>
+      <div>
+        <h3 data-en="Findings come out in order">تخرج النتائج مرتّبة</h3>
+        <p data-en="A probability for each of the 14 findings. One image can hold several.">احتمال لكل نتيجة من النتائج الـ14، وقد تجتمع أكثر من نتيجة في صورة واحدة.</p>
+        <div id="guesses"></div>
+      </div>
+      <div>
+        <h3 data-en="Then you ask">ثم تسأل</h3>
+        <p data-en="By typing or by voice, with answers based on those findings.">بالكتابة أو بالصوت، والإجابة مبنية على تلك النتائج.</p>
+        <div class="talk">
+          <q data-en="Why do you suspect an effusion?">لماذا تشتبه بانصباب جنبي؟</q>
+          <q data-en="The angle at the base of the lung looks filled in instead of sharp. This needs a physician’s review.">زاوية أسفل الرئة تبدو ممتلئة بدل أن تكون حادّة. يحتاج هذا إلى مراجعة الطبيب.</q>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:34px" data-en="This shows the planned design. The percentages and the conversation are examples, not model output.">هذا هو التصميم المخطط له. النسب والمحادثة أمثلة، وليست من مخرجات النموذج.</p>
+  </div>
+</section>
+
+<!-- What it covers: fourteen tiles, one for each finding -->
+<style>
+.cover { background: var(--silver) }
+.cover .lead { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; align-items: end; margin-bottom: 44px }
+.set { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px }
+.set div { min-height: 132px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; line-height: 1.4; font-weight: 700; font-size: 18px }
+.set small { font-weight: 400; font-size: 15px }
+@media (max-width: 800px) { .cover .lead { grid-template-columns: minmax(0, 1fr) } .set { grid-template-columns: repeat(2, minmax(0, 1fr)) } .set div { grid-column: auto !important; min-height: 104px; padding: 16px; font-size: 16px } }
+</style>
+<section class="cover" id="cover">
+  <div class="in">
+    <div class="lead">
+      <h2 data-en="One image, 14 findings checked together">14 نتيجة تُفحص معًا في صورة واحدة</h2>
+      <p data-en="The model is being developed on NIH ChestX‑ray14, a public research collection of 112,120 X‑rays from 30,805 patients.">يُطوَّر النموذج على NIH ChestX-ray14، وهي مجموعة بحثية عامة تضم 112,120 صورة أشعة من 30,805 مرضى.</p>
+    </div>
+    <div class="set" id="set"></div>
+  </div>
+</section>
+
+<!-- Where it goes from here -->
+<style>
+.now ol { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px) }
+.now canvas { display: block; width: 100%; height: 120px; margin-bottom: 20px }
+@media (max-width: 800px) { .now ol { grid-template-columns: minmax(0, 1fr) } .now canvas { height: 84px } }
+</style>
+<section class="now" id="next">
+  <div class="in">
+    <h2 data-en="We start with the chest. The mosaic has room for more.">نبدأ بالصدر، وفي الفسيفساء متّسع لأكثر</h2>
+    <ol>
+      <li><canvas data-lay="1" aria-hidden="true"></canvas><h3 data-en="Now: the chest X‑ray">الآن: أشعة الصدر</h3><p data-en="The first version, for physicians and medical students.">النسخة الأولى، للأطباء وطلاب الطب.</p></li>
+      <li><canvas data-lay="0" aria-hidden="true"></canvas><h3 data-en="Next: other parts of the body">بعدها: مناطق أخرى من الجسم</h3><p data-en="The same path from image to findings to conversation.">المسار نفسه، من الصورة إلى النتائج إلى المحادثة.</p></li>
+      <li><canvas data-lay="0" aria-hidden="true"></canvas><h3 data-en="Then: other kinds of imaging">ثم: أنواع أخرى من التصوير</h3><p data-en="One assistant that grows with the radiology department.">مساعد واحد يكبر مع قسم الأشعة.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- MozaicAI: the same chest, in the company's colours -->
+<style>
+.moz { padding-block: 0; background: var(--petroleum); color: #fff }
+.moz .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center }
+.moz .txt { padding-block: clamp(64px, 9vw, 124px) }
+.moz img { display: block; width: min(330px, 80%); height: auto; margin-bottom: 40px }
+.moz p { margin-top: 18px; max-width: 34em }
+.moz canvas { width: 100%; aspect-ratio: 1 / 1.08; display: block; align-self: end }
+@media (max-width: 800px) { .moz .in { grid-template-columns: minmax(0, 1fr) } .moz .txt { padding-bottom: 0 } }
+</style>
+<section class="moz" id="mozaic">
+  <div class="in">
+    <div class="txt">
+      <img src="data:image/png;base64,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" alt="MozaicAI" width="720" height="175">
+      <h2 data-en="The name starts with MozaicAI">الاسم يبدأ من MozaicAI</h2>
+      <p data-en="Moza comes from MozaicAI, Rad from Radiology. The four corners in the logo are the frame that marks what matters in a medical image, the same frame you moved over the tiles.">Moza من MozaicAI، وRad من Radiology أي علم الأشعة. والزوايا الأربع في الشعار هي الإطار الذي يحدّد موضع الاهتمام في الصورة الطبية، وهو نفسه الإطار الذي حرّكته فوق البلاط.</p>
+      <p data-en="MozaicAI is developing MozaRad AI between Germany and Syria, on one principle: the assistant suggests, and the physician decides.">تطوّر MozaicAI مشروع MozaRad AI بين ألمانيا وسوريا على مبدأ واحد: المساعد يقترح، والطبيب يقرّر.</p>
+    </div>
+    <canvas id="pink" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<style>
+footer { background: var(--petroleum); color: #d3e0e3; padding: 44px var(--gutter); border-top: 6px solid; border-image: linear-gradient(90deg, #0EB5EF, #FF00AC) 1 }
+footer .in { display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: center; justify-content: space-between }
+footer svg { width: 360px; max-width: 100%; height: auto; display: block }
+footer p { max-width: 38em; font-size: 15px }
+</style>
+<footer>
+  <div class="in">
+    <svg role="img" aria-label="MozaRad AI, A Project by Mozaic AI" xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340"><rect width="1000" height="340" fill="none"/><g transform="translate(35 45) scale(0.19230769230769232)"><rect width="1248" height="1248" rx="230" fill="#08212B"/><g fill="none" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"><path stroke="#49E1CE" d="M117 371 V136 H371 M878 136 H1131 V371 M117 878 V1111 H371 M878 1111 H1131 V878"/><path stroke="#FFFFFF" d="M253 858 V390 L448 683 L643 390"/><path stroke="#49E1CE" d="M643 858 V390 H838 A137 137 0 0 1 838 663 H643 M838 663 L1014 858"/></g></g><g fill="#FFFFFF" transform="translate(310 155) scale(0.05078125 -0.05078125)"><path transform="translate(0 0)" d="M135 0H438V703C438 815 430 1034 427 1215C480 1015 540 806 575 703L826 0H1083L1330 703C1365 809 1428 1026 1478 1227C1475 1039 1467 815 1467 703V0H1774V1490H1304L1066 806C1036 711 990 512 956 351C921 513 875 712 845 806L603 1490H135Z"/><path transform="translate(1908 0)" d="M628 -22C964 -22 1175 210 1175 554C1175 900 964 1132 628 1132C291 1132 81 900 81 554C81 210 291 -22 628 -22ZM628 214C468 214 387 360 387 555C387 753 468 896 628 896C788 896 870 752 870 555C870 360 788 214 628 214Z"/><path transform="translate(3164 0)" d="M120 0H1053V242H514V250L1034 919V1118H137V876H671V868L120 182Z"/><path transform="translate(4337 0)" d="M440 -22C605 -22 713 51 767 155H777V0H1061V753C1061 1024 827 1132 587 1132C337 1132 157 1021 100 827L375 781C399 853 470 910 586 910C698 910 761 856 761 761V756C761 683 682 675 490 656C270 635 68 563 68 313C68 92 227 -22 440 -22ZM525 189C426 189 356 234 356 321C356 411 430 454 541 470C607 479 726 495 763 521V400C763 282 665 189 525 189Z"/><path transform="translate(5526 0)" d="M135 0H440V532H680L964 0H1302L985 581C1155 654 1249 801 1249 1005C1249 1298 1055 1490 716 1490H135ZM440 779V1238H659C846 1238 934 1155 934 1005C934 856 846 779 660 779Z"/><path transform="translate(6871 0)" d="M440 -22C605 -22 713 51 767 155H777V0H1061V753C1061 1024 827 1132 587 1132C337 1132 157 1021 100 827L375 781C399 853 470 910 586 910C698 910 761 856 761 761V756C761 683 682 675 490 656C270 635 68 563 68 313C68 92 227 -22 440 -22ZM525 189C426 189 356 234 356 321C356 411 430 454 541 470C607 479 726 495 763 521V400C763 282 665 189 525 189Z"/><path transform="translate(8060 0)" d="M537 -19C719 -19 812 89 853 179H868V0H1163V1490H863V930H853C813 1019 725 1132 535 1132C287 1132 81 939 81 557C81 185 279 -19 537 -19ZM629 222C473 222 389 361 389 558C389 754 471 892 629 892C783 892 869 761 869 558C869 356 782 222 629 222Z"/><path transform="translate(9836 0)" d="M49 0H386L497 346H1026L1141 0H1480L958 1490H558ZM573 585 616 719C661 869 705 1046 755 1251C807 1048 854 872 902 719L947 585Z"/><path transform="translate(11365 0)" d="M440 1490H135V0H440Z"/></g><g fill="#49E1CE" transform="translate(310 217) scale(0.018910523812494154 -0.01708984375)"><path transform="translate(0 0)" d="M52 0H254L398 416H1012L1161 0H1361L813 1490H593ZM456 582 561 884C593 976 639 1118 702 1338C765 1122 809 984 845 884L953 582Z"/><path transform="translate(1413 0)" d="M158 0H338V700C338 851 456 960 617 960C665 960 714 952 725 950V1131C704 1132 660 1134 634 1134C501 1134 385 1059 344 946H332V1118H158Z"/><path transform="translate(2184 0)" d="M598 1118H368V1384H188V1118H20V964H188V276C188 93 302 -14 495 -14C541 -14 592 -7 629 6L592 158C562 152 523 146 500 146C405 146 368 190 368 290V964H598Z"/><path transform="translate(2854 0)" d="M158 0H338V1118H158ZM249 1301C318 1301 375 1354 375 1420C375 1486 318 1539 249 1539C181 1539 124 1486 124 1420C124 1354 181 1301 249 1301Z"/><path transform="translate(3350 0)" d="M678 1118H420V1227C420 1335 468 1393 579 1393C629 1393 657 1382 676 1376L726 1530C699 1542 643 1560 558 1560C395 1560 240 1461 240 1267V1118H20V964H240V0H420V964H678Z"/><path transform="translate(4108 0)" d="M158 0H338V1118H158ZM249 1301C318 1301 375 1354 375 1420C375 1486 318 1539 249 1539C181 1539 124 1486 124 1420C124 1354 181 1301 249 1301Z"/><path transform="translate(4604 0)" d="M613 -24C832 -24 1010 95 1070 294L898 343C865 222 763 137 613 137C390 137 287 332 287 552C287 775 390 971 613 971C760 971 860 889 893 774L1066 823C1005 1018 829 1132 613 1132C309 1132 104 902 104 552C104 207 309 -24 613 -24Z"/><path transform="translate(5774 0)" d="M158 0H338V1118H158ZM249 1301C318 1301 375 1354 375 1420C375 1486 318 1539 249 1539C181 1539 124 1486 124 1420C124 1354 181 1301 249 1301Z"/><path transform="translate(6270 0)" d="M471 -26C660 -26 765 73 803 152H815V0H992V737C992 1086 723 1132 573 1132C400 1132 208 1070 122 867L295 810C330 888 417 974 578 974C733 974 812 894 812 755V749C812 666 724 672 525 647C318 621 90 574 90 318C90 98 259 -26 471 -26ZM502 133C368 133 271 193 271 309C271 436 386 478 517 495C586 504 782 524 812 559V404C812 267 701 133 502 133Z"/><path transform="translate(7420 0)" d="M338 1490H158V0H338Z"/><path transform="translate(8492 0)" d="M370 1490H180V0H370Z"/><path transform="translate(9042 0)" d="M338 670C338 861 459 970 620 970C776 970 872 867 872 695V0H1052V710C1052 993 900 1132 674 1132C524 1132 404 1069 332 911L331 1118H158V0H338Z"/><path transform="translate(10252 0)" d="M598 1118H368V1384H188V1118H20V964H188V276C188 93 302 -14 495 -14C541 -14 592 -7 629 6L592 158C562 152 523 146 500 146C405 146 368 190 368 290V964H598Z"/><path transform="translate(10922 0)" d="M628 -24C857 -24 1024 91 1076 260L902 308C860 194 761 136 629 136C431 136 295 264 286 498H1094V573C1094 986 844 1132 607 1132C302 1132 104 893 104 550C104 206 304 -24 628 -24ZM287 650C298 821 415 972 607 972C791 972 894 840 911 650Z"/><path transform="translate(12116 0)" d="M338 1490H158V0H338Z"/><path transform="translate(12612 0)" d="M338 1490H158V0H338Z"/><path transform="translate(13108 0)" d="M158 0H338V1118H158ZM249 1301C318 1301 375 1354 375 1420C375 1486 318 1539 249 1539C181 1539 124 1486 124 1420C124 1354 181 1301 249 1301Z"/><path transform="translate(13604 0)" d="M611 -442C883 -442 1098 -318 1098 -29V1118H923V939H906C868 999 796 1132 580 1132C301 1132 104 910 104 564C104 213 308 18 576 18C792 18 863 141 901 205H918V-19C918 -203 789 -285 611 -285C414 -285 344 -185 297 -120L151 -214C220 -337 363 -442 611 -442ZM606 178C396 178 287 338 287 568C287 791 393 971 606 971C812 971 920 805 920 568C920 324 809 178 606 178Z"/><path transform="translate(14860 0)" d="M628 -24C857 -24 1024 91 1076 260L902 308C860 194 761 136 629 136C431 136 295 264 286 498H1094V573C1094 986 844 1132 607 1132C302 1132 104 893 104 550C104 206 304 -24 628 -24ZM287 650C298 821 415 972 607 972C791 972 894 840 911 650Z"/><path transform="translate(16054 0)" d="M338 670C338 861 459 970 620 970C776 970 872 867 872 695V0H1052V710C1052 993 900 1132 674 1132C524 1132 404 1069 332 911L331 1118H158V0H338Z"/><path transform="translate(17264 0)" d="M613 -24C832 -24 1010 95 1070 294L898 343C865 222 763 137 613 137C390 137 287 332 287 552C287 775 390 971 613 971C760 971 860 889 893 774L1066 823C1005 1018 829 1132 613 1132C309 1132 104 902 104 552C104 207 309 -24 613 -24Z"/><path transform="translate(18434 0)" d="M628 -24C857 -24 1024 91 1076 260L902 308C860 194 761 136 629 136C431 136 295 264 286 498H1094V573C1094 986 844 1132 607 1132C302 1132 104 893 104 550C104 206 304 -24 628 -24ZM287 650C298 821 415 972 607 972C791 972 894 840 911 650Z"/><path transform="translate(20204 0)" d="M158 0H338V1118H158ZM249 1301C318 1301 375 1354 375 1420C375 1486 318 1539 249 1539C181 1539 124 1486 124 1420C124 1354 181 1301 249 1301Z"/><path transform="translate(20700 0)" d="M338 670C338 861 459 970 620 970C776 970 872 867 872 695V0H1052V710C1052 993 900 1132 674 1132C524 1132 404 1069 332 911L331 1118H158V0H338Z"/><path transform="translate(22486 0)" d="M180 0H370V578H691C703 578 714 578 726 579L1036 0H1256L922 613C1110 679 1198 832 1198 1030C1198 1296 1038 1490 690 1490H180ZM370 747V1323H680C917 1323 1009 1207 1009 1030C1009 855 917 747 682 747Z"/><path transform="translate(23804 0)" d="M471 -26C660 -26 765 73 803 152H815V0H992V737C992 1086 723 1132 573 1132C400 1132 208 1070 122 867L295 810C330 888 417 974 578 974C733 974 812 894 812 755V749C812 666 724 672 525 647C318 621 90 574 90 318C90 98 259 -26 471 -26ZM502 133C368 133 271 193 271 309C271 436 386 478 517 495C586 504 782 524 812 559V404C812 267 701 133 502 133Z"/><path transform="translate(24954 0)" d="M577 -24C790 -24 865 111 902 173H922V0H1096V1490H916V939H902C865 998 796 1132 578 1132C299 1132 104 910 104 556C104 200 298 -24 577 -24ZM604 137C395 137 287 323 287 558C287 790 392 971 604 971C810 971 918 805 918 558C918 309 807 137 604 137Z"/><path transform="translate(26208 0)" d="M158 0H338V1118H158ZM249 1301C318 1301 375 1354 375 1420C375 1486 318 1539 249 1539C181 1539 124 1486 124 1420C124 1354 181 1301 249 1301Z"/><path transform="translate(26704 0)" d="M613 -24C918 -24 1124 207 1124 552C1124 902 918 1132 613 1132C309 1132 104 902 104 552C104 207 309 -24 613 -24ZM613 137C390 137 287 332 287 552C287 775 390 971 613 971C839 971 942 774 942 552C942 332 839 137 613 137Z"/><path transform="translate(27932 0)" d="M338 1490H158V0H338Z"/><path transform="translate(28428 0)" d="M613 -24C918 -24 1124 207 1124 552C1124 902 918 1132 613 1132C309 1132 104 902 104 552C104 207 309 -24 613 -24ZM613 137C390 137 287 332 287 552C287 775 390 971 613 971C839 971 942 774 942 552C942 332 839 137 613 137Z"/><path transform="translate(29656 0)" d="M611 -442C883 -442 1098 -318 1098 -29V1118H923V939H906C868 999 796 1132 580 1132C301 1132 104 910 104 564C104 213 308 18 576 18C792 18 863 141 901 205H918V-19C918 -203 789 -285 611 -285C414 -285 344 -185 297 -120L151 -214C220 -337 363 -442 611 -442ZM606 178C396 178 287 338 287 568C287 791 393 971 606 971C812 971 920 805 920 568C920 324 809 178 606 178Z"/><path transform="translate(30912 0)" d="M140 -405C159 -414 208 -426 272 -426C430 -426 538 -345 606 -167L1097 1118H901L661 455C626 358 600 261 575 168C549 261 524 357 489 455L251 1118H54L481 -6L449 -99C394 -259 315 -283 205 -254L186 -249Z"/></g><g fill="#B9CCCF" transform="translate(310 260) scale(0.01416015625 -0.01416015625)"><path transform="translate(0 0)" d="M52 0H254L398 416H1012L1161 0H1361L813 1490H593ZM456 582 561 884C593 976 639 1118 702 1338C765 1122 809 984 845 884L953 582Z"/><path transform="translate(1989 0)" d="M180 0H370V539H691C1038 539 1198 750 1198 1016C1198 1281 1038 1490 690 1490H180ZM370 706V1323H680C918 1323 1009 1192 1009 1016C1009 839 918 706 682 706Z"/><path transform="translate(3297 0)" d="M158 0H338V700C338 851 456 960 617 960C665 960 714 952 725 950V1131C704 1132 660 1134 634 1134C501 1134 385 1059 344 946H332V1118H158Z"/><path transform="translate(4068 0)" d="M613 -24C918 -24 1124 207 1124 552C1124 902 918 1132 613 1132C309 1132 104 902 104 552C104 207 309 -24 613 -24ZM613 137C390 137 287 332 287 552C287 775 390 971 613 971C839 971 942 774 942 552C942 332 839 137 613 137Z"/><path transform="translate(5296 0)" d="M157 1118V-80C157 -191 111 -252 7 -252H-26V-418H10C227 -418 339 -293 338 -80V1118ZM248 1301C317 1301 374 1354 374 1420C374 1486 317 1539 248 1539C180 1539 123 1486 123 1420C123 1354 180 1301 248 1301Z"/><path transform="translate(5792 0)" d="M628 -24C857 -24 1024 91 1076 260L902 308C860 194 761 136 629 136C431 136 295 264 286 498H1094V573C1094 986 844 1132 607 1132C302 1132 104 893 104 550C104 206 304 -24 628 -24ZM287 650C298 821 415 972 607 972C791 972 894 840 911 650Z"/><path transform="translate(6986 0)" d="M613 -24C832 -24 1010 95 1070 294L898 343C865 222 763 137 613 137C390 137 287 332 287 552C287 775 390 971 613 971C760 971 860 889 893 774L1066 823C1005 1018 829 1132 613 1132C309 1132 104 902 104 552C104 207 309 -24 613 -24Z"/><path transform="translate(8156 0)" d="M598 1118H368V1384H188V1118H20V964H188V276C188 93 302 -14 495 -14C541 -14 592 -7 629 6L592 158C562 152 523 146 500 146C405 146 368 190 368 290V964H598Z"/><path transform="translate(9402 0)" d="M677 -24C956 -24 1150 200 1150 556C1150 910 955 1132 676 1132C458 1132 389 998 352 939H338V1490H158V0H332V173H352C389 111 464 -24 677 -24ZM650 137C447 137 336 309 336 558C336 805 444 971 650 971C862 971 967 790 967 558C967 323 859 137 650 137Z"/><path transform="translate(10656 0)" d="M140 -405C159 -414 208 -426 272 -426C430 -426 538 -345 606 -167L1097 1118H901L661 455C626 358 600 261 575 168C549 261 524 357 489 455L251 1118H54L481 -6L449 -99C394 -259 315 -283 205 -254L186 -249Z"/><path transform="translate(12383 0)" d="M180 0H361V851C361 966 357 1142 354 1284C413 1109 471 935 504 851L842 0H1007L1340 851C1374 938 1436 1117 1490 1287C1486 1132 1483 961 1483 851V0H1670V1490H1399L1037 550C1008 475 962 328 927 211C892 332 845 478 817 550L450 1490H180Z"/><path transform="translate(14233 0)" d="M613 -24C918 -24 1124 207 1124 552C1124 902 918 1132 613 1132C309 1132 104 902 104 552C104 207 309 -24 613 -24ZM613 137C390 137 287 332 287 552C287 775 390 971 613 971C839 971 942 774 942 552C942 332 839 137 613 137Z"/><path transform="translate(15461 0)" d="M126 0H1005V167H376V178L985 975V1118H146V951H753V940L126 134Z"/><path transform="translate(16592 0)" d="M471 -26C660 -26 765 73 803 152H815V0H992V737C992 1086 723 1132 573 1132C400 1132 208 1070 122 867L295 810C330 888 417 974 578 974C733 974 812 894 812 755V749C812 666 724 672 525 647C318 621 90 574 90 318C90 98 259 -26 471 -26ZM502 133C368 133 271 193 271 309C271 436 386 478 517 495C586 504 782 524 812 559V404C812 267 701 133 502 133Z"/><path transform="translate(17742 0)" d="M158 0H338V1118H158ZM249 1301C318 1301 375 1354 375 1420C375 1486 318 1539 249 1539C181 1539 124 1486 124 1420C124 1354 181 1301 249 1301Z"/><path transform="translate(18238 0)" d="M613 -24C832 -24 1010 95 1070 294L898 343C865 222 763 137 613 137C390 137 287 332 287 552C287 775 390 971 613 971C760 971 860 889 893 774L1066 823C1005 1018 829 1132 613 1132C309 1132 104 902 104 552C104 207 309 -24 613 -24Z"/><path transform="translate(19984 0)" d="M52 0H254L398 416H1012L1161 0H1361L813 1490H593ZM456 582 561 884C593 976 639 1118 702 1338C765 1122 809 984 845 884L953 582Z"/><path transform="translate(21397 0)" d="M370 1490H180V0H370Z"/></g></svg>
+    <p data-en="MozaRad AI is for research and education. It is in development and not yet clinically validated. It does not give a diagnosis and does not replace a physician. The physician’s decision is always final.">MozaRad AI مشروع للبحث والتعليم، قيد التطوير ولم يُتحقَّق منه سريريًا بعد. لا يقدّم تشخيصًا ولا يغني عن الطبيب، وقرار الطبيب هو النهائي دائمًا.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const soft = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t) };
+// The same position always gives the same "random" number, so tiles never shuffle.
+const rnd = (x, y, k = 0) => { const s = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return s - Math.floor(s) };
+
+/* ---- 1. The chest ------------------------------------------------------
+   No photo is used. This returns how bright one point of the film is.
+   x: -1..1 across the chest, y: 0..1 from neck to upper abdomen.
+   The patient faces us, so the heart leans to the right of the screen. */
+const TALL = 2.1;                       // one unit of y is 2.1 units of x
+const near = (x, y, cx, cy, r) => Math.hypot(x - cx, (y - cy) * TALL) / r;
+
+function film(x, y, kase) {
+  const a = Math.abs(x), left = x > 0;
+  const shoulder = soft(.0, .13, y), waist = soft(.2, .42, y);
+  const half = mix(mix(.2, 1.12, shoulder), .86, waist);
+  const body = soft(half + .02, half - .05, a);
+  if (body <= 0) return 0;
+  let v = .4 + .2 * soft(.62, .84, y) * soft(half, half - .3, a) - .12 * soft(half - .16, half, a);
+
+  // lungs: outer wall, inner wall, dome of the diaphragm
+  const top = .13, t = clamp((y - top) / .66);
+  const outer = .25 + .49 * Math.pow(Math.sin(Math.min(1, t * 1.12) * Math.PI / 2), .75);
+  const inner = .1 + .13 * Math.exp(-t * 9);
+  const dome = (left ? .8 : .77) + .1 * Math.pow((a - .4) / .34, 2) - .02;
+  const lung = soft(outer + .02, outer - .035, a) * soft(inner - .03, inner + .05, a) * soft(top - .01, top + .04, y) * soft(dome + .008, dome - .012, y);
+  v = mix(v, .1 + .07 * t, lung * .94);
+
+  // vessels spreading from the root of each lung
+  const hx = a - .16, hy = (y - .47) * TALL, reach = Math.hypot(hx, hy), ang = Math.atan2(hy, hx);
+  v += lung * .2 * Math.exp(-reach * 3.3) * (.55 + .45 * soft(.12, .4, reach) * Math.sin(ang * 9 + reach * 13 + (left ? 1 : 0)));
+  v += lung * .22 * Math.exp(-Math.pow(reach / .16, 2));
+
+  // ribs: back ribs run down and out, front ribs fainter and the other way
+  const u = (a - .06) / .7;
+  if (u > 0 && u < 1.08) for (let i = 0; i < 10; i++) {
+    const y0 = .125 + i * .067;
+    const d = Math.abs(y - (y0 - .03 * Math.sin(u * 2.6) + .1 * u * u)) / (.0135 + .003 * u);
+    if (d < 1.4) v += (.1 + .07 * soft(.3, .9, d)) * soft(1.35, .95, d) * soft(outer + .07, outer, a) * (1 - .55 * soft(.72, .86, y));
+    const f = Math.abs(y - (y0 + .15 - .11 * u)) / .017;
+    if (i < 7 && f < 1 && u > .3) v += .05 * (1 - f) * lung;
+  }
+  // collar bones, shoulder joints
+  const c = (a - .07) / .68;
+  if (c > 0 && c < 1) { const d = Math.abs(y - (.185 - .085 * c + .018 * Math.sin(c * 6))) / .017; v += .25 * soft(1.2, .6, d) }
+  v += .24 * soft(1.1, .85, near(a, y, .93, .155, .13));
+
+  // spine, great vessels, heart
+  v += soft(.105, .06, a) * (.13 + .05 * Math.sin(y * 98)) * (1 - .3 * soft(.4, .7, y));
+  v = Math.max(v, .52 * soft(.15, .09, a) * soft(.08, .2, y));
+  v = Math.max(v, .5 * soft(1.2, .7, near(x, y, .085, .34, .1)));
+  const big = kase === 'heart' ? 1.52 : 1;
+  const hxx = x - (.1 + (big - 1) * .1), hyy = (y - .665) * TALL;
+  const p = hxx * .86 + hyy * .5, q = -hxx * .5 + hyy * .86;
+  const heart = Math.hypot(p / (.33 * big), q / (.25 * mix(1, big, .55)));
+  v = Math.max(v, (.63 - .05 * heart) * soft(1.1, .86, heart) * soft(dome + .1, dome, y));
+  if (left) v -= .2 * soft(1.1, .6, Math.hypot((x - .38) / .17, (y - .87) / .035));   // air in the stomach
+
+  // the finding to look for
+  if (kase === 'fluid' && !left) { const line = .78 - .24 * Math.pow(clamp((a - .2) / .54), 1.7); v = Math.max(v, .66 * soft(line - .018, line + .03, y) * soft(outer + .03, outer - .03, a) * soft(.16, .3, a) * soft(dome + .16, dome + .02, y)) }
+  if (kase === 'spot') v += .27 * soft(1.2, .6, near(x, y, .43, .43, .075));
+  return clamp(v * body * 1.12);
+}
+
+/* A film is worked out once, kept as numbers for the tiles and as a picture for the clear view. */
+const X0 = -1.3, X1 = 1.3, Y0 = -.16, Y1 = 1.16, FW = 416, FH = 444, films = {};
+function getFilm(kase = 'plain') {
+  if (films[kase]) return films[kase];
+  const val = new Float32Array(FW * FH), pic = document.createElement('canvas');
+  pic.width = FW; pic.height = FH;
+  const g = pic.getContext('2d'), img = g.createImageData(FW, FH);
+  for (let j = 0, n = 0; j < FH; j++) for (let i = 0; i < FW; i++, n++) {
+    const v = val[n] = film(mix(X0, X1, i / FW), mix(Y0, Y1, j / FH), kase);
+    const grain = (rnd(i, j) - .5) * 9 * (v > .02);
+    img.data.set([17 + v * 222 + grain, 21 + v * 218 + grain, 24 + v * 214 + grain, 255], n * 4);
+  }
+  g.putImageData(img, 0, 0);
+  const at = (x, y) => { const i = Math.round((x - X0) / (X1 - X0) * FW), j = Math.round((y - Y0) / (Y1 - Y0) * FH); return i < 0 || j < 0 || i >= FW || j >= FH ? 0 : val[j * FW + i] };
+  return films[kase] = { pic, at };
+}
+
+/* ---- 2. The tiles ------------------------------------------------------ */
+const ramp = [[0, 9, 34, 44], [.14, 17, 52, 64], [.34, 56, 92, 102], [.58, 133, 161, 167], [.78, 200, 216, 219], [1, 255, 255, 255]];
+function xrayColour(v) {
+  let i = 1; while (i < ramp.length - 1 && ramp[i][0] < v) i++;
+  const a = ramp[i - 1], b = ramp[i], t = clamp((v - a[0]) / (b[0] - a[0]));
+  return [1, 2, 3].map(k => mix(a[k], b[k], t));
+}
+// The six colours of the MozaicAI palette, running from one corner to the other as in its logo
+const company = [[14, 181, 239], [78, 133, 221], [110, 109, 212], [143, 84, 203], [175, 60, 194], [255, 0, 172]];
+function companyColour(t) {
+  const at = clamp(t) * 5, i = Math.min(4, Math.floor(at));
+  return company[i].map((v, k) => mix(v, company[i + 1][k], at - i));
+}
+const css = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+
+// Corners are nudged by hand-cut amounts; neighbours share a corner, so they still fit.
+const corner = (x, y, s) => [x + (rnd(x, y, 1) - .5) * s * .3, y + (rnd(x, y, 2) - .5) * s * .3];
+function cut(x, y, s, base) {
+  const pts = [corner(x, y, base), corner(x + s, y, base), corner(x + s, y + s, base), corner(x, y + s, base)];
+  const cx = x + s / 2, cy = y + s / 2, grout = 1 - 2.1 / s;
+  return pts.map(([px, py]) => [cx + (px - cx) * grout, cy + (py - cy) * grout]);
+}
+// Large tiles where nothing happens, small ones where the picture changes quickly.
+function layTiles(w, h, size, look) {
+  const out = [];
+  const lay = (x, y, s, depth) => {
+    const q = s / 4, v = [look(x + q, y + q), look(x + 3 * q, y + q), look(x + q, y + 3 * q), look(x + 3 * q, y + 3 * q)];
+    if (depth && Math.max(...v) - Math.min(...v) > .085) { const k = s / 2; for (const [i, j] of [[0, 0], [k, 0], [0, k], [k, k]]) lay(x + i, y + j, k, depth - 1); return }
+    out.push({ x: x + s / 2, y: y + s / 2, v: (v[0] + v[1] + v[2] + v[3]) / 4, p: cut(x, y, s, size / 2), n: rnd(x, y, 3) });
+  };
+  for (let y = 0; y < h; y += size) for (let x = 0; x < w; x += size) lay(x, y, size, 1);
+  return out;
+}
+function drawTile(g, tile, colour) {
+  g.fillStyle = css(colour); g.beginPath();
+  tile.p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+  g.fill();
+}
+const tinted = (c, n, k = 16) => c.map(v => clamp(v + (n - .5) * k, 0, 255));
+
+/* The focus frame from the logo */
+function frame(g, x, y, r, colour, w = 5) {
+  const k = r * .48; g.strokeStyle = colour; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath();
+  for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.moveTo(x + i * r, y + j * (r - k)); g.lineTo(x + i * r, y + j * r); g.lineTo(x + i * (r - k), y + j * r) }
+  g.stroke();
+}
+function fit(c) {
+  const d = Math.min(2, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+  c.width = w * d; c.height = h * d;
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); return { g, w, h, d };
+}
+
+/* ---- 3. The wall ------------------------------------------------------- */
+{
+  const c = $('wall'), done = document.createElement('canvas');
+  let g, w, h, d, tiles, box, lens = null, goal = null, r, start = null, moving = false, seen = false;
+
+  const paintAll = age => {               // age: how far the X-ray has spread, in px
+    const t = done.getContext('2d'); t.setTransform(d, 0, 0, d, 0, 0);
+    t.fillStyle = '#04161d'; t.fillRect(0, 0, w, h);
+    for (const tile of tiles) {
+      let col = tinted(xrayColour(tile.v), tile.n, tile.v > .05 ? 18 : 8);
+      if (age < Infinity && tile.v > .05) {
+        const k = soft(0, 130, age - Math.hypot(tile.x - box.cx, tile.y - box.cy) - tile.n * 90);
+        const m = companyColour(clamp(((tile.x - box.cx) / box.half + (tile.y - box.top) / box.tall) / 2.4 + .3));
+        col = col.map((v, i) => mix(m[i] * (.45 + .55 * tile.v), v, k));
+      }
+      drawTile(t, tile, col);
+    }
+  };
+  const show = () => {
+    g.drawImage(done, 0, 0, w, h);
+    const { x, y } = lens, sx = FW / (X1 - X0), sy = FH / (Y1 - Y0);
+    g.save(); g.beginPath(); g.rect(x - r, y - r, r * 2, r * 2); g.clip();
+    g.fillStyle = '#111518'; g.fillRect(x - r, y - r, r * 2, r * 2);
+    g.drawImage(getFilm().pic, box.cx + X0 * box.half, box.top + Y0 * box.tall, FW / sx * box.half, FH / sy * box.tall);
+    g.restore(); frame(g, x, y, r + 7, '#49E1CE', Math.max(5, r * .07));
+  };
+  const tick = now => {
+    if (start !== null) {
+      const age = (now - start) * .62;
+      if (age > Math.hypot(w, h)) { start = null; paintAll(Infinity) } else paintAll(age);
+    }
+    lens.x += (goal.x - lens.x) * .22; lens.y += (goal.y - lens.y) * .22;
+    if (still || Math.hypot(goal.x - lens.x, goal.y - lens.y) < .4) lens = { ...goal };
+    show();
+    moving = start !== null || lens.x !== goal.x || lens.y !== goal.y;
+    if (moving) requestAnimationFrame(tick);
+  };
+  const wake = () => { if (!moving) { moving = true; requestAnimationFrame(tick) } };
+  const go = (x, y) => { goal = { x: clamp(x, r, w - r), y: clamp(y, r, h - r) }; wake() };
+  const build = () => {
+    ({ g, w, h, d } = fit(c)); done.width = c.width; done.height = c.height;
+    const a = c.getBoundingClientRect(), f = $('film').getBoundingClientRect();
+    const half = Math.min(f.width / 2 * .98, (f.height + 50) / TALL / .98), tall = half * TALL;
+    box = { half, tall, cx: f.left - a.left + f.width / 2, top: f.bottom - a.top - tall * .97 };
+    box.cy = box.top + tall * .5; r = clamp(half * .27, 46, 88);
+    const at = getFilm().at;
+    tiles = layTiles(w, h, w < 800 ? 14 : 20, (x, y) => at((x - box.cx) / half, (y - box.top) / tall) * soft(24, 120, y));   // fades out behind the menu
+    goal = { x: box.cx + half * .42, y: box.top + tall * .6 }; lens = { ...goal };
+    if (!seen && !still) { seen = true; start = performance.now(); paintAll(0) } else { start = null; paintAll(Infinity) }
+    show(); wake();
+  };
+  const follow = e => { const b = c.getBoundingClientRect(); go(e.clientX - b.left, e.clientY - b.top) };
+  c.addEventListener('pointermove', follow); c.addEventListener('pointerdown', follow);
+  c.addEventListener('keydown', e => { const s = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (s) { e.preventDefault(); go(goal.x + s[0] * 30, goal.y + s[1] * 30) } });
+  let lastW = 0, lastH = 0;
+  const wallSize = new ResizeObserver(() => { if (c.clientWidth !== lastW || Math.abs(c.clientHeight - lastH) > 4) { lastW = c.clientWidth; lastH = c.clientHeight; build() } });
+  wallSize.observe(c);
+  addEventListener('wall', () => { if (lastW) build() });   // the chest changes sides with the language
+}
+
+/* ---- 4. Read it yourself ----------------------------------------------- */
+let lang = 'ar';
+const cases = [
+  { k: 'fluid', x: -.55, y: .7, r: .23, ar: ['انصباب جنبي', 'زاوية أسفل الرئة حادّة عادةً. هنا امتلأت ببياض حدّه العلوي مقوّس، وهذا ما قد يفعله السائل حول الرئة.'], en: ['Pleural effusion', 'The angle at the base of the lung is normally sharp. Here it is filled with white that curves up at the edge, as fluid around the lung can do.'] },
+  { k: 'spot', x: .43, y: .43, r: .15, ar: ['عُقيدة', 'بقعة صغيرة مستديرة وأفتح مما حولها داخل الرئة. قد تختفي بسهولة خلف ضلع، لذلك تستحق نظرة ثانية.'], en: ['Nodule', 'A small round spot, brighter than the lung around it. A rib can easily hide one, so it deserves a second look.'] },
+  { k: 'heart', x: .15, y: .66, r: .4, ar: ['تضخّم القلب', 'عرض القلب هنا يتجاوز نصف عرض الصدر. هذه علامة شائعة للتضخّم في الصور الأمامية، وتقييمها للطبيب.'], en: ['Cardiomegaly', 'The heart is wider here than half of the chest. That is a common sign of enlargement on a frontal film, for a physician to assess.'] }
+];
+const words = {
+  ar: { kase: n => `الحالة ${n}`, compare: 'قارن قراءتك', first: 'ضع إطارك على الصورة أولًا', hit: 'إطارك في المكان الصحيح.', close: 'اقتربت كثيرًا.', miss: 'المكان المقصود في الإطار الفيروزي.' },
+  en: { kase: n => `Case ${n}`, compare: 'Compare your reading', first: 'Place your frame on the image first', hit: 'Your frame is in the right place.', close: 'Very close.', miss: 'The place to look is inside the turquoise frame.' }
+};
+let now = 0, mine = null, open = false;
+const plate = $('plate');
+function drawPlate() {
+  const { g, w, h } = fit(plate), half = w / 2, tall = half * TALL * .97, top = (h - tall) / 2;
+  g.fillStyle = '#111518'; g.fillRect(0, 0, w, h);
+  g.drawImage(getFilm(cases[now].k).pic, half + X0 * half, top + Y0 * tall, (X1 - X0) * half, (Y1 - Y0) * tall);
+  if (mine) frame(g, half + mine.x * half, top + mine.y * tall, half * .16, '#fff', 4);
+  if (open) { const a = cases[now]; frame(g, half + a.x * half, top + a.y * tall, half * a.r, '#49E1CE', 6) }
+}
+function drawDesk() {
+  const t = words[lang], a = cases[now], box = $('cases');
+  box.replaceChildren(...cases.map((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t.kase(i + 1); b.setAttribute('aria-pressed', i === now); b.onclick = () => { now = i; mine = null; open = false; drawDesk(); box.children[i].focus() }; return b }));
+  $('compare').disabled = !mine || open; $('compare').textContent = mine ? t.compare : t.first;
+  $('answer').replaceChildren();
+  if (open) {
+    const far = Math.hypot(mine.x - a.x, (mine.y - a.y) * TALL) / a.r, head = document.createElement('h3'), p = document.createElement('p');
+    head.textContent = `${far < 1 ? t.hit : far < 1.7 ? t.close : t.miss} ${a[lang][0]}`; p.textContent = a[lang][1];
+    $('answer').append(head, p);
+  }
+  drawPlate();
+}
+const place = (x, y) => { if (open) return; mine = { x: clamp(x, -.95, .95), y: clamp(y, .03, .97) }; $('compare').disabled = false; $('compare').textContent = words[lang].compare; drawPlate() };
+plate.addEventListener('click', e => { const b = plate.getBoundingClientRect(), half = b.width / 2, tall = half * TALL * .97; place((e.clientX - b.left - half) / half, (e.clientY - b.top - (b.height - tall) / 2) / tall) });
+plate.addEventListener('keydown', e => { const s = { ArrowLeft: [-.06, 0], ArrowRight: [.06, 0], ArrowUp: [0, -.03], ArrowDown: [0, .03] }[e.key]; if (s) { e.preventDefault(); const m = mine || { x: 0, y: .5 }; place(m.x + s[0], m.y + s[1]) } });
+$('compare').onclick = () => { open = true; drawDesk() };
+
+/* ---- 5. Smaller pictures ----------------------------------------------- */
+function drawSmall() {
+  { const { g, w, h } = fit($('thumb')), half = w / 2; g.drawImage(getFilm('fluid').pic, half + X0 * half, Y0 * h, (X1 - X0) * half, (Y1 - Y0) * h) }
+  { // the closing chest, in MozaicAI's colours
+    const { g, w, h } = fit($('pink')), half = w / 2 * .9, tall = half * TALL, top = h - tall * .97, at = getFilm().at;
+    for (const t of layTiles(w, h, 16, (x, y) => at((x - w / 2) / half, (y - top) / tall))) if (t.v > .035) {
+      const c = companyColour(clamp((t.x / w + t.y / h) / 1.7 - .06)), light = clamp(t.v * 1.75, .16, 1);
+      drawTile(g, t, tinted(c.map((v, i) => mix([8, 33, 43][i], v, light)), t.n, 14));
+    }
+  }
+  document.querySelectorAll('[data-lay]').forEach((c, row) => {
+    const { g, w, h } = fit(c), s = 24, part = +c.dataset.lay, rtl = document.dir === 'rtl';
+    for (let y = 0; y + s <= h; y += s) for (let x = 0; x + s <= w; x += s) {
+      const from = (rtl ? w - x : x) / w, laid = part === 1 || from < part + (rnd(x, y, 5) - .5) * .3 * (part > 0);
+      const p = cut(x, y, s, s * .6), n = rnd(x, y, row);
+      if (laid && part) drawTile(g, { p }, tinted(n > .75 ? [73, 225, 206] : n > .5 ? [150, 176, 182] : [14, 48, 61], rnd(x, y, 8), 20));
+      else drawTile(g, { p }, [231, 238, 239]);
+    }
+  });
+}
+
+/* ---- 6. Lists ---------------------------------------------------------- */
+const findings = [['Pleural effusion', 'انصباب جنبي'], ['Pneumonia', 'ذات الرئة'], ['Nodule', 'عُقيدة'], ['Cardiomegaly', 'تضخّم القلب'], ['Pneumothorax', 'استرواح الصدر'], ['Mass', 'كتلة'], ['Atelectasis', 'انخماص الرئة'], ['Pulmonary fibrosis', 'تليّف رئوي'], ['Hernia', 'فتق'], ['Consolidation', 'تكثّف رئوي'], ['Pulmonary edema', 'وذمة رئوية'], ['Emphysema', 'نُفاخ رئوي'], ['Infiltration', 'ارتشاح'], ['Pleural thickening', 'تسمّك الجنبة']];
+// widths out of 12, so the joints never line up from one course to the next
+const courses = [3, 3, 2, 4, 4, 2, 3, 3, 2, 3, 3, 4, 5, 7];
+const glaze = [['#08212B', '#fff'], ['#fff', '#08212B'], ['#49E1CE', '#08212B'], ['#24444f', '#fff'], ['#e3ebec', '#08212B']];
+function drawLists() {
+  const rtl = lang === 'ar';
+  $('set').innerHTML = findings.map(([en, ar], i) => {
+    const [bg, ink] = glaze[(i * 2 + (i > 6)) % 5], j = k => (rnd(i, k) * 7).toFixed(1) + 'px', far = k => `calc(100% - ${j(k)})`;
+    return `<div style="grid-column:span ${courses[i]};background:${bg};color:${ink};clip-path:polygon(${j(1)} ${j(2)},${far(3)} ${j(4)},${far(5)} ${far(6)},${j(7)} ${far(8)})">${rtl ? `${ar}<small lang="en">${en}</small>` : en}</div>`;
+  }).join('');
+  $('guesses').innerHTML = [['Pleural effusion', 'انصباب جنبي', 82], ['Atelectasis', 'انخماص الرئة', 61], ['Cardiomegaly', 'تضخّم القلب', 14], ['Nodule', 'عُقيدة', 6]]
+    .map(([en, ar, n]) => `<div class="guess"><span>${rtl ? ar : en}</span><span>${n}%</span><i><b style="width:${n}%"></b></i></div>`).join('');
+}
+
+/* ---- 7. Language and size ---------------------------------------------- */
+document.querySelectorAll('[data-en]').forEach(e => e.dataset.ar = e.textContent);
+document.querySelectorAll('[data-en-label]').forEach(e => e.dataset.arLabel = e.getAttribute('aria-label'));
+function speak(to) {
+  lang = to; document.documentElement.lang = to; document.documentElement.dir = to === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-en]').forEach(e => e.textContent = e.dataset[to]);
+  document.querySelectorAll('[data-en-label]').forEach(e => e.setAttribute('aria-label', e.dataset[to + 'Label']));
+  $('lang').textContent = to === 'ar' ? 'EN' : 'ع'; $('lang').lang = to === 'ar' ? 'en' : 'ar';
+  $('lang').setAttribute('aria-label', to === 'ar' ? 'English' : 'العربية');
+  drawDesk(); drawLists(); drawSmall(); dispatchEvent(new Event('wall'));
+}
+$('lang').onclick = () => { const to = lang === 'ar' ? 'en' : 'ar'; speak(to); try { localStorage.setItem('mozarad-lang', to) } catch {} };
+let saved = 'ar'; try { saved = localStorage.getItem('mozarad-lang') || 'ar' } catch {}
+speak(saved === 'en' ? 'en' : 'ar');
+let width = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; drawPlate(); drawSmall() } });
+}
+</script>
+</body>
+</html>
