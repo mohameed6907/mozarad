@@ -1,8 +1,8 @@
 # MozaRad AI
 
-**A second opinion on the chest X-ray.** MozaRad AI is an assistant in development by MozaicAI. It is designed to look at a chest X-ray, mark what deserves attention, explain why, and leave the decision to the physician.
+**A second opinion on the chest X-ray.** MozaRad AI is an assistant being developed by MozaicAI. It will look at a chest X-ray, mark what deserves attention, explain why, and leave the decision to the physician.
 
-[View the live site](https://mohameed6907.github.io/mozarad/)
+[View the live site](https://mohameed6907.github.io/mozarad/) | [Take the medical survey](https://docs.google.com/forms/d/e/1FAIpQLSeal-9MS15nj90x2NDE58edjLEEx1cnozyLmg6N1GxTs3wnvg/viewform)
 
 > **Status:** in development and not yet clinically validated. For research and education only. MozaRad AI does not provide a diagnosis and does not replace a physician.
 
@@ -14,12 +14,13 @@ This repository contains the public landing page for MozaRad AI. The model and t
 
 - **Mosaic X-ray:** a chest X-ray built from tiles, with a movable focus frame that reveals the clear image.
 - **Interactive reading:** three illustrated cases to read and compare with a reference.
-- **Product overview:** from image, to structured findings, to conversation.
-- **Coverage:** the 14 chest findings the model is being developed to detect.
+- **Planned features:** from image, to radiological findings, to conversation.
+- **Planned coverage:** 14 radiological findings on the chest X-ray.
+- **Medical participation:** a survey for radiology staff in Syria, by link or QR code, and direct WhatsApp contact for collaboration.
 - **Bilingual:** Arabic (right to left) and English.
 - **Accessible:** keyboard controls, responsive layout and reduced-motion support.
 
-All X-ray visuals are generated in code. The page contains no patient images or patient data, and the results shown are examples, not model output.
+All X-ray visuals are generated in code. The page contains no patient images or patient data, and the values shown are examples, not model output.
 
 ## Technology
 
@@ -57,7 +58,3 @@ GitHub Pages publishes the `main` branch automatically after each commit.
 ## Commit convention
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat:`, `fix:` and `docs:`.
-
-## Data reference
-
-The model is being developed on [NIH ChestX-ray14](https://arxiv.org/abs/1705.02315), a public research dataset of 112,120 chest X-rays from 30,805 patients.
